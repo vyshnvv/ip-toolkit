@@ -1,6 +1,6 @@
 # Octo Subnet Calculator
 
-![Animated lightsaber](./assets/lightsaber.gif)
+![Animated lightsaber](./assets/lightsaber.gif =80x80)
 
 Octo is a fast, responsive, client-side subnet toolkit for IPv4 networks. It calculates address ranges and masks, splits networks into equal subnets, sizes prefixes for host requirements, plans variable-length subnet masks (VLSM), summarizes routes, and checks common connectivity scenarios.
 
