@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hosts - Octo</title>
+<meta name="claude:search" content="Find the smallest IPv4 prefix that fits a number of hosts.">
+<meta name="description" content="Find the smallest IPv4 prefix that fits a number of hosts.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/octo.svg">
+<link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#hosts">Skip to host sizing</a>
+<main class="wrap">
+<nav aria-label="Sections" data-nav></nav>
+<section class="card" id="hostcard"><div><h1>Size for your hosts</h1><p>Enter how many hosts you need. Get the smallest prefix that fits.</p>
+<div class="field"><label class="cap" for="hosts">Hosts needed</label><input id="hosts" type="number" min="1" placeholder="e.g. 50"></div></div>
+<div><div class="out" aria-live="polite"><p class="big" id="hp"></p>
+<dl><div><dt>Netmask</dt><dd><button class="val" type="button" id="hm"><span></span></button></dd></div>
+<div><dt>Usable hosts</dt><dd><span id="hu"></span></dd></div></dl>
+<div class="meter" id="meter" role="img"><i id="bar"></i></div><p class="note" id="hnote"></p></div></div></section>
+</main>
+<footer data-footer></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/common.js"></script>
+<script src="shared/nav-footer.js"></script>
+<script>injectNavFooter('hosts', '#hosts');</script>
+<script src="js/hosts.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

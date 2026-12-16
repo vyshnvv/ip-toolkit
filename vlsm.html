@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VLSM - Octo</title>
+<meta name="claude:search" content="Plan variable-length IPv4 subnets for different host counts.">
+<meta name="description" content="Plan variable-length IPv4 subnets for different host counts.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/octo.svg">
+<link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#vnet">Skip to planner</a>
+<main class="wrap">
+<nav aria-label="Sections" data-nav></nav>
+<section class="card" id="vlsmcard"><div><h1>VLSM</h1><p>Add each subnet size you need. The largest are placed first. This planner has its own network.</p>
+<div class="field"><label class="cap" for="vnet">Network with prefix or mask</label><input id="vnet" type="text" placeholder="e.g. 192.168.10.0/24" spellcheck="false" autocomplete="off"></div>
+<ul id="vrows"></ul>
+<div class="vact"><button type="button" id="vadd">Add subnet size</button><button type="button" id="vex">Load example</button><button type="button" id="vclear">Clear</button></div></div>
+<div><p class="note" id="vn" aria-live="polite"></p><div class="vbar" id="vbar" aria-hidden="true"></div><div class="vl vhead" aria-hidden="true"><span>Network</span><span>Hosts needed</span><span>Usable host range</span><span>Broadcast</span></div><ol id="vlList"></ol></div></section>
+</main>
+<footer data-footer></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/common.js"></script>
+<script src="shared/nav-footer.js"></script>
+<script>injectNavFooter('vlsm', '#vnet');</script>
+<script src="js/vlsm.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
