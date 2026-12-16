@@ -1,4 +1,5 @@
-# Octo Subnet Calculator <img src="assets/lightsaber.gif" alt="Animated lightsaber" width="112" height="112" />
+# Octo Subnet Calculator <img src="assets/lightsaber.gif" alt="Animated lightsaber" width="80" height="80" />
+
 
 
 Octo runs entirely in the browser. No account, server, database, or API is required.
