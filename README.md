@@ -6,6 +6,8 @@ Octo is a client-side subnet toolkit for IPv4 networks. It calculates address ra
 
 Octo runs entirely in the browser. No account, server, database, or API is required.
 
+The live site is available at [octo.vyzz.runs-on.dev](https://octo.vyzz.runs-on.dev).
+
 ## Features
 
 ### IPv4 Calculator
