@@ -22,12 +22,10 @@
   const foot = document.querySelector('footer');
   if (foot && ST) {
     const parts = foot.querySelectorAll('.fin > *');
-    G.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: 'main', start: 'bottom bottom', end: () => '+=' + foot.offsetHeight, scrub: .6, invalidateOnRefresh: true }
-    })
-      .from('.fin', { yPercent: -70, duration: 1 })
-      .from(parts, { autoAlpha: 0, y: 28, stagger: .12, duration: .55, ease: 'power1.out' }, 0);
+    const tl = G.timeline({ paused: true, defaults: { ease: 'power3.out' } })
+      .from(parts, { autoAlpha: 0, y: 26, duration: .6, stagger: .1 });
+    ST.create({ trigger: 'main', start: 'bottom bottom+=90', onEnter: () => tl.play(), onLeaveBack: () => tl.reverse() });
   }
   document.fonts?.ready.then(() => ST?.refresh());
+  addEventListener('load', () => ST?.refresh());
 })();

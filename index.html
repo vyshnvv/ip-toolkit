@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Octo - Subnet Calculator</title>
-<meta name="claude:search" content="IPv4 subnet calculator. Type an address and prefix to see network, mask, wildcard, broadcast, host range and a live 32-bit map. Size a subnet for a host count or split a network into equal subnets. Lime and blue bit grid, pill navigation, light and dark themes.">
+<meta name="claude:search" content="IPv4 subnet calculator. Full-screen landing with a huge condensed headline, a serif word that cycles, a scrolling ticker of common prefixes with masks and host counts, then the live calculator: network, mask, wildcard, broadcast, host range and a 32-bit map. Light and dark themes, blue accent.">
 <meta name="description" content="Octo, an IPv4 subnet calculator: network, mask, host range, host sizing and equal subnet splits, live in your browser.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@600&family=Anton&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="img/octo.svg">
 <link href="css/styles.css" rel="stylesheet">
 </head>
@@ -16,8 +16,13 @@
 <a class="skip" href="#addr">Skip to calculator</a>
 <main class="wrap">
 <nav aria-label="Sections" data-nav></nav>
-<h1 aria-label="One tool for your subnets"><span class="line" aria-hidden="true"><span class="in">One tool for</span></span><span class="line" aria-hidden="true"><span class="in">your <span class="swap" id="swap"><span id="word">subnets</span></span></span></span></h1>
-<div class="lede"><p>Type an IPv4 address and prefix. See every bit, the range it covers, and how to size or split it.</p><button class="pause" id="pause" type="button" aria-pressed="false" hidden><span>Pause headline</span></button></div>
+<header class="hero">
+<p class="kick"><span class="in">IPv4 subnet calculator</span></p>
+<h1 aria-label="See every bit of your subnets"><span class="line" aria-hidden="true"><span class="in">SEE EVERY BIT</span></span><span class="line" aria-hidden="true"><span class="in">OF YOUR <span class="swap" id="swap"><span id="word">subnets</span></span></span></span></h1>
+<p class="sub">Type an address and prefix. Get the range, mask and host count, then size or split it.</p>
+<div class="cta"><a class="more" href="#addr"><span class="mt">Start calculating<svg class="sq" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0"/></svg></span><span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></span></a></div>
+<div class="belt" aria-hidden="true"><div class="track" id="track"></div></div>
+</header>
 
 <section class="panel" aria-label="Address input">
 <div class="glow" aria-hidden="true"></div>
@@ -59,5 +64,6 @@
 <script>injectNavFooter('calc', '#addr');</script>
 <script src="js/calculator.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/hero.js"></script>
 </body>
 </html>

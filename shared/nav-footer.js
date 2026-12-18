@@ -28,19 +28,20 @@ const octoMark = `<svg class="mark" viewBox="90 65 420 390" fill="none" stroke-l
 const navHTML = `
 <a class="brand" href="index.html" aria-label="Octo home">${octoMark}<strong>Octo</strong></a>
 <div class="nr">
-  <div class="links">
+  <div class="links" id="navlinks">
     <span class="ind" aria-hidden="true"></span>
     ${pages.map(p => `<a href="${p.href}" data-page="${p.id}">${ic(p.icon)}<span>${p.label}</span></a>`).join('')}
   </div>
   <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
     ${ic('moon', 'moon')}${ic('sun', 'sun')}
   </button>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
 </div>`;
 
 const footerHTML = () => `
 <div class="fin">
   <a class="brand" href="index.html" aria-label="Octo home">${octoMark}<strong>Octo</strong></a>
-  <ul aria-label="Footer">${pages.map(p => `<li><a href="${p.href}">${p.label}</a></li>`).join('')}<li><a href="https://github.com/vyshnvv" target="_blank" rel="noopener">GitHub<span class="vh"> (opens in a new tab)</span></a></li></ul>
+  <ul aria-label="Footer">${pages.map(p => `<li><a href="${p.href}">${p.label}</a></li>`).join('')}<li><a href="https://github.com/vyshnvv/subnet-calculator" target="_blank" rel="noopener">GitHub<span class="vh"> (opens in a new tab)</span></a></li></ul>
   <span>Made by vyzz \u00b7 \u00a9 ${new Date().getFullYear()}</span>
 </div>`;
 
@@ -69,6 +70,7 @@ function injectNavFooter(currentPageId, skipTarget) {
   // Re-initialize theme toggle & nav pill (they were in common.js init)
   initThemeToggle();
   initNavPill();
+  initMenu();
 }
 
 function initThemeToggle() {
@@ -105,6 +107,23 @@ function initNavPill() {
   ind.parentElement.addEventListener('pointerleave', () => to(active));
   addEventListener('resize', () => to(active, 0));
   document.fonts?.ready.then(() => to(active, 0));
+}
+
+function initMenu() {
+  const nav = document.querySelector('nav'), btn = document.getElementById('burger'), panel = document.getElementById('navlinks');
+  if (!nav || !btn || !panel) return;
+  const mq = matchMedia('(max-width:720px)');
+  const set = open => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const isOpen = () => nav.classList.contains('open');
+  btn.addEventListener('click', () => { set(!isOpen()); if (isOpen()) panel.querySelector('a')?.focus({ preventScroll: true }); });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+  document.addEventListener('pointerdown', e => { if (isOpen() && !nav.contains(e.target)) set(false); });
+  mq.addEventListener('change', () => set(false));
 }
 
 window.injectNavFooter = injectNavFooter;

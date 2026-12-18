@@ -153,28 +153,6 @@ run(); split();
 if (G) {
   if (ST) G.registerPlugin(ST);
   G.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    G.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.in', { yPercent: 115, duration: .9, stagger: .12 })
-      .from('.lede > *', { y: 16, autoAlpha: 0, duration: .6, stagger: .08 }, '-=.5')
-      .from('.panel', { y: 36, autoAlpha: 0, duration: .8 }, '-=.45')
-      .from('.cells i', { scale: 0, duration: .45, ease: 'back.out(2)', stagger: { amount: .6 } }, '-=.4');
-
-    const words = ['subnets', 'hosts', 'prefixes', 'masks', 'ranges'], sw = $('swap'), word = $('word'), pb = $('pause');
-    let i = 0;
-    const loop = G.timeline({ repeat: -1, repeatDelay: 2.2, delay: 2.5 })
-      .to(word, { yPercent: -120, duration: .3, ease: 'power3.in' })
-      .call(() => {
-        const w0 = sw.offsetWidth; word.textContent = words[++i % words.length];
-        G.set(sw, { width: 'auto' }); const w1 = sw.offsetWidth;
-        G.fromTo(sw, { width: w0 }, { width: w1, duration: .4, ease: 'power3.inOut', clearProps: 'width' });
-      })
-      .fromTo(word, { yPercent: 120 }, { yPercent: 0, duration: .45, ease: 'power3.out' });
-    const toggle = () => {
-      const p = !loop.paused(); loop.paused(p);
-      pb.setAttribute('aria-pressed', p); pb.firstElementChild.textContent = p ? 'Play headline' : 'Pause headline';
-    };
-    pb.hidden = false; pb.addEventListener('click', toggle);
-
     const panel = document.querySelector('.panel'), fine = matchMedia('(pointer: fine)').matches;
     const at = e => { const r = panel.getBoundingClientRect(); return { '--gx': e.clientX - r.left + 'px', '--gy': e.clientY - r.top + 'px' }; };
     const enter = e => {
@@ -188,12 +166,13 @@ if (G) {
     const move = e => G.to(panel, { ...at(e), duration: .7, ease: 'power3.out', overwrite: 'auto' });
     if (fine) { panel.addEventListener('pointerenter', enter); panel.addEventListener('pointermove', move); panel.addEventListener('pointerleave', leave); }
 
+    if (ST) ST.create({ trigger: '.panel', start: 'top 85%', once: true, onEnter: () => G.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.panel', { y: 40, autoAlpha: 0, duration: .8, clearProps: 'transform,opacity,visibility' })
+      .from('.cells i', { scale: 0, duration: .45, ease: 'back.out(2)', stagger: { amount: .6 } }, '-=.4') });
     if (ST) ST.create({ trigger: '#splitcard', start: 'top 80%', once: true, onEnter: animSplit });
 
     return () => {
-      pb.hidden = true; pb.removeEventListener('click', toggle);
       panel.removeEventListener('pointerenter', enter); panel.removeEventListener('pointermove', move); panel.removeEventListener('pointerleave', leave); panel.classList.remove('lit');
-      word.textContent = 'subnets';
     };
   });
 }
