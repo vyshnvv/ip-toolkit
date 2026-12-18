@@ -1,7 +1,6 @@
 /* Shared nav & footer builder — injects into [data-nav] and [data-footer] */
 const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
 <symbol id="i-calc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.5 1.25h13A4.25 4.25 0 0 1 22.75 5.5v13a4.25 4.25 0 0 1-4.25 4.25h-13A4.25 4.25 0 0 1 1.25 18.5v-13A4.25 4.25 0 0 1 5.5 1.25ZM6 5.5h12v4H6zM6 12h3.5v3H6zm4.25 0h3.5v3h-3.5zM14.5 12H18v3h-3.5zM6 16.5h3.5V19H6zm4.25 0h3.5V19h-3.5zm4.25 0H18V19h-3.5z"/></symbol>
-<symbol id="i-hosts" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.5 1.25h13A4.25 4.25 0 0 1 22.75 5.5v13a4.25 4.25 0 0 1-4.25 4.25h-13A4.25 4.25 0 0 1 1.25 18.5v-13A4.25 4.25 0 0 1 5.5 1.25ZM5.5 6h13v4.5h-13zM5.5 13.5h13V18h-13zM8.5 7.25a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM8.5 14.75a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.25a10.75 10.75 0 1 0 0 21.5 10.75 10.75 0 0 0 0-21.5ZM10.4 16.1 6.9 12.6l1.4-1.4 2.1 2.1 5.3-5.3 1.4 1.4z"/></symbol>
 <symbol id="i-summary" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.25a10.75 10.75 0 1 0 0 21.5 10.75 10.75 0 0 0 0-21.5ZM6.5 7.5h11v2h-11zm2 3.75h7v2h-7zm2 3.75h3v2h-3z"/></symbol>
 <symbol id="i-ipv6" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.25a10.75 10.75 0 1 0 0 21.5 10.75 10.75 0 0 0 0-21.5ZM9 7.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 7.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM9 13.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 13.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></symbol>
@@ -13,7 +12,6 @@ const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute
 const ic = (i, c = 'ic') => `<svg class="${c}" aria-hidden="true"><use href="#i-${i}"/></svg>`;
 const pages = [
   { href: 'index.html', label: 'Calculator', id: 'calc', icon: 'calc' },
-  { href: 'hosts.html', label: 'Hosts', id: 'hosts', icon: 'hosts' },
   { href: 'check.html', label: 'Check', id: 'check', icon: 'check' },
   { href: 'summary.html', label: 'Summary', id: 'summary', icon: 'summary' },
   { href: 'ipv6.html', label: 'IPv6', id: 'ipv6', icon: 'ipv6' },

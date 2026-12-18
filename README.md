@@ -70,8 +70,7 @@ The checker also identifies network and broadcast addresses, address conflicts, 
 
 ```text
 .
-├── index.html              # IPv4 calculator and subnet splitter
-├── hosts.html              # Host-based prefix sizing
+├── index.html              # IPv4 calculator, subnet splitter, and host sizing
 ├── check.html              # Subnet, gateway, and overlap checks
 ├── summary.html            # Route summarization
 ├── ipv6.html               # IPv6 placeholder
@@ -81,7 +80,6 @@ The checker also identifies network and broadcast addresses, address conflicts, 
 ├── js/
 │   ├── common.js           # Parsing, formatting, persistence, and copy helpers
 │   ├── calculator.js       # IPv4 calculations and equal splitting
-│   ├── hosts.js            # Host-count prefix sizing
 │   ├── check.js            # Troubleshooting checks
 │   ├── summary.js          # Route summarization
 │   ├── vlsm.js             # VLSM allocation

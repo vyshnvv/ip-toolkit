@@ -53,6 +53,12 @@
 <div><div class="out"><div class="masks" id="masks" role="group" aria-label="Valid masks" hidden></div><div class="stats"><span>New prefix<b id="s-p">-</b></span><span>Subnet mask<b id="s-m">-</b></span><span>Block size<b id="s-b">-</b></span><span>Usable per subnet<b id="s-u">-</b></span></div>
 <div class="seg" id="seg" aria-hidden="true"></div><p class="note" id="sn" aria-live="polite"></p>
 <div class="cols" aria-hidden="true"><span>Network</span><span>Usable host range</span><span>Broadcast</span></div><ol class="list" id="splitList"></ol></div></div></section>
+<section class="card" id="hostcard"><div><h2>Size for your hosts</h2><p>Enter how many hosts you need. Get the smallest prefix that fits.</p>
+<div class="field"><label class="cap" for="hosts">Hosts needed</label><input id="hosts" type="number" min="1" placeholder="e.g. 50"></div></div>
+<div><div class="out" aria-live="polite"><p class="big" id="hp"></p>
+<dl><div><dt>Netmask</dt><dd><button class="val" type="button" id="hm"><span></span></button></dd></div>
+<div><dt>Usable hosts</dt><dd><span id="hu"></span></dd></div></dl>
+<div class="meter" id="meter" role="img"><i id="bar"></i></div><p class="note" id="hnote"></p></div></div></section>
 </main>
 <footer data-footer></footer>
 <div id="toast" role="status" aria-live="polite"></div>
