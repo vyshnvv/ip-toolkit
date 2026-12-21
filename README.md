@@ -4,9 +4,7 @@
 
 Octo is a client-side subnet toolkit for IPv4 networks. It calculates address ranges and masks, splits networks into equal subnets, sizes prefixes for host requirements, plans variable-length subnet masks (VLSM), summarizes routes, and checks common connectivity scenarios.
 
-Octo runs entirely in the browser. No account, server, database, or API is required.
-
-The live site is available at [octo.vyzz.runs-on.dev](https://octo.vyzz.runs-on.dev).
+Its LIVE ! [octo.vyzz.runs-on.dev](https://octo.vyzz.runs-on.dev).
 
 ## Features
 
@@ -92,7 +90,7 @@ The checker also identifies network and broadcast addresses, address conflicts, 
 
 ## IPv6 Status
 
-IPv6 navigation is included, but `ipv6.html` is currently a placeholder. IPv6 tools are still in development and are not yet functional.
+IPv6 tools are still in development and are not yet functional.
 
 ## Contributing
 
