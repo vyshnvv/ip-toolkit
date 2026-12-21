@@ -1,4 +1,4 @@
-# Octo Subnet Calculator
+# Octo IP Toolkit
 
 <img src="./assets/lightsaber.gif" alt="Animated lightsaber" width="80" height="80">
 
